@@ -3,7 +3,7 @@ services:
     name: rahul-portfolio
     runtime: static
     nodeVersion: 22
-    buildCommand: npm install && npm run build
+    buildCommand: rm -rf node_modules && npm install && npm run build
     staticPublishPath: dist/rahul-portfolio/browser
     pullRequestPreviewsEnabled: true
     headers:
