@@ -1,13 +1,17 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, HostListener, ChangeDetectionStrategy, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-navbar',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss']
+  styleUrls: ['./navbar.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class NavbarComponent implements OnInit {
-  scrolled = false;
-  menuOpen = false;
+export class NavbarComponent {
+  scrolled = signal(false);
+  menuOpen = signal(false);
 
   navLinks = [
     { label: '01. About', href: '#about' },
@@ -16,21 +20,17 @@ export class NavbarComponent implements OnInit {
     { label: '04. Contact', href: '#contact' }
   ];
 
-  constructor() { }
-
-  ngOnInit(): void { }
-
   @HostListener('window:scroll', [])
   onScroll() {
-    this.scrolled = window.scrollY > 60;
+    this.scrolled.set(window.scrollY > 60);
   }
 
   toggleMenu() {
-    this.menuOpen = !this.menuOpen;
+    this.menuOpen.update(v => !v);
   }
 
   closeMenu() {
-    this.menuOpen = false;
+    this.menuOpen.set(false);
   }
 
   scrollTo(href: string) {

@@ -1,17 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { PortfolioService, Skill } from '../../services/portfolio.service';
 
 @Component({
   selector: 'app-skills',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './skills.component.html',
-  styleUrls: ['./skills.component.scss']
+  styleUrls: ['./skills.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SkillsComponent implements OnInit {
   skills: Skill[] = [];
   categories: string[] = [];
   activeCategory = 'All';
 
-  constructor(private portfolioService: PortfolioService) { }
+  constructor(private portfolioService: PortfolioService) {}
 
   ngOnInit(): void {
     this.skills = this.portfolioService.getSkills();

@@ -3,69 +3,52 @@
     <div class="about-image-col">
       <div class="image-frame">
         <div class="image-inner">
-          <img src="/assets/images/WhatsApp Image 2026-02-24 at 2.00.05 PM.jpg" alt="Profile Image"
-            class="profile-image" <div class="about-image-col">
-          <div class="image-frame">
-            <div class="image-inner">
-              <img src="YOUR_IMAGE_URL_HERE" alt="Profile Image" class="profile-image" />
-            </div>
-
-            <div class="frame-border frame-border-top"></div>
-            <div class="frame-border frame-border-right"></div>
-          </div>
-
-          <div class="stats-grid">
-            <div class="stat-card" *ngFor="let stat of stats">
-              <span class="stat-value">{{ stat.value }}</span>
-              <span class="stat-label">{{ stat.label }}</span>
-            </div>
-          </div>
+          <img src="assets/images/profile.png" alt="Rahul O - Full Stack Developer" class="profile-image" />
         </div>
 
+        <div class="frame-border frame-border-top"></div>
+        <div class="frame-border frame-border-right"></div>
       </div>
 
-      <div class="frame-border frame-border-top"></div>
-      <div class="frame-border frame-border-right"></div>
-    
-
-    <div class="stats-grid">
-      <div class="stat-card" *ngFor="let stat of stats">
-        <span class="stat-value">{{ stat.value }}</span>
-        <span class="stat-label">{{ stat.label }}</span>
+      <div class="stats-grid">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-card">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        }
       </div>
     </div>
-  </div>
 
-  <div class="about-text-col">
-    <p class="section-label">01. About Me</p>
-    <h2 class="section-title">Who Am I?</h2>
+    <div class="about-text-col">
+      <p class="section-label">01. About Me</p>
+      <h2 class="section-title">Who Am I?</h2>
 
-    <div class="about-paragraphs">
-      <p>
-        I'm a <span class="highlight">Full Stack Developer</span> based in India with a passion for
-        building products that live on the internet. I care deeply about
-        crafting experiences that are accessible, performant, and delightful.
-      </p>
-      <p>
-        My journey in software development started back in 2023, and since then,
-        I've worked across the full stack — from crafting pixel-perfect frontends
-        in <span class="highlight">Angular</span> to architecting scalable backend systems with
-        <span class="highlight">Node.js</span>.
-      </p>
-      <p>
-        When I'm not coding, I'm probably exploring new technologies,
-        contributing to open source, or writing about what I've learned.
-        I believe in clean code, thoughtful architecture, and building things
-        that matter.
-      </p>
+      <div class="about-paragraphs">
+        <p>
+          I'm a <span class="highlight">Full Stack Developer</span> based in India with a passion for
+          building products that live on the internet. I care deeply about
+          crafting experiences that are accessible, performant, and delightful.
+        </p>
+        <p>
+          My journey in software development started back in 2023, and since then,
+          I've worked across the full stack — from crafting pixel-perfect frontends
+          in <span class="highlight">Angular</span> to architecting scalable backend systems with
+          <span class="highlight">Node.js</span>.
+        </p>
+        <p>
+          When I'm not coding, I'm probably exploring new technologies,
+          contributing to open source, or writing about what I've learned.
+          I believe in clean code, thoughtful architecture, and building things
+          that matter.
+        </p>
+      </div>
+
+      <div class="about-tags">
+        @for (tag of ['Problem Solving', 'Clean Code', 'Open Source', 'System Design', 'Mentoring', 'Continuous Learning']; track tag) {
+          <span><span class="tag-hash">#</span>{{ tag }}</span>
+        }
+      </div>
     </div>
-
-    <div class="about-tags">
-      <span
-        *ngFor="let tag of ['Problem Solving', 'Clean Code', 'Open Source', 'System Design', 'Mentoring', 'Continuous Learning']">
-        <span class="tag-hash">#</span>{{ tag }}
-      </span>
-    </div>
-  </div>
   </div>
 </section>

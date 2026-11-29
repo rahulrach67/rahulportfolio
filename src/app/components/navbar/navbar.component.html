@@ -1,4 +1,4 @@
-<nav class="navbar" [class.scrolled]="scrolled">
+<nav class="navbar" [class.scrolled]="scrolled()">
   <div class="nav-inner">
 
     <a class="logo" (click)="scrollTo('#hero')">
@@ -9,16 +9,19 @@
 
     <!-- Desktop Nav -->
     <ul class="nav-links">
-      <li *ngFor="let link of navLinks">
+      @for (link of navLinks; track link.href) {
+      <li>
         <a (click)="scrollTo(link.href)">{{ link.label }}</a>
       </li>
+      }
       <li>
-        <a class="btn-resume" href="assets/resume.pdf" target="_blank">Resume</a>
+        <a class="btn-resume" href="https://drive.google.com/file/d/19VqvX0QX8n2WzuFiEnWYUbqGdHc6y2NN/view?usp=sharing"
+          target="_blank">Resume</a>
       </li>
     </ul>
 
     <!-- Mobile Hamburger -->
-    <button class="hamburger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu">
+    <button class="hamburger" [class.open]="menuOpen()" (click)="toggleMenu()" aria-label="Menu">
       <span></span>
       <span></span>
       <span></span>
@@ -27,11 +30,13 @@
   </div>
 
   <!-- Mobile Menu -->
-  <div class="mobile-menu" [class.open]="menuOpen">
+  <div class="mobile-menu" [class.open]="menuOpen()">
     <ul>
-      <li *ngFor="let link of navLinks; let i = index">
+      @for (link of navLinks; track link.href; let i = $index) {
+      <li>
         <a (click)="scrollTo(link.href)" [style.animationDelay]="(i * 0.08) + 's'">{{ link.label }}</a>
       </li>
+      }
       <li>
         <a class="btn-resume mobile-resume" href="assets/resume.pdf" target="_blank">Resume ↗</a>
       </li>

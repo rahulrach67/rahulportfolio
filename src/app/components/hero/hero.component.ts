@@ -1,13 +1,16 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, signal } from '@angular/core';
 
 @Component({
   selector: 'app-hero',
+  standalone: true,
+  imports: [],
   templateUrl: './hero.component.html',
-  styleUrls: ['./hero.component.scss']
+  styleUrls: ['./hero.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HeroComponent implements OnInit, OnDestroy {
-  typedText = '';
-  cursorVisible = true;
+  typedText = signal('');
+  cursorVisible = signal(true);
 
   private roles = [
     'Full Stack Developer',
@@ -18,21 +21,19 @@ export class HeroComponent implements OnInit, OnDestroy {
   private roleIndex = 0;
   private charIndex = 0;
   private isDeleting = false;
-  private typeTimer: any;
-  private cursorTimer: any;
-
-  constructor() { }
+  private typeTimer: ReturnType<typeof setTimeout> | null = null;
+  private cursorTimer: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
     this.startTyping();
     this.cursorTimer = setInterval(() => {
-      this.cursorVisible = !this.cursorVisible;
+      this.cursorVisible.update(v => !v);
     }, 530);
   }
 
   ngOnDestroy(): void {
-    clearTimeout(this.typeTimer);
-    clearInterval(this.cursorTimer);
+    if (this.typeTimer) clearTimeout(this.typeTimer);
+    if (this.cursorTimer) clearInterval(this.cursorTimer);
   }
 
   private startTyping() {
@@ -42,7 +43,7 @@ export class HeroComponent implements OnInit, OnDestroy {
     const pauseOnDelete = 500;
 
     if (!this.isDeleting && this.charIndex < currentRole.length) {
-      this.typedText = currentRole.substring(0, this.charIndex + 1);
+      this.typedText.set(currentRole.substring(0, this.charIndex + 1));
       this.charIndex++;
       this.typeTimer = setTimeout(() => this.startTyping(), typingSpeed);
     } else if (!this.isDeleting && this.charIndex === currentRole.length) {
@@ -51,7 +52,7 @@ export class HeroComponent implements OnInit, OnDestroy {
         this.startTyping();
       }, pauseOnComplete);
     } else if (this.isDeleting && this.charIndex > 0) {
-      this.typedText = currentRole.substring(0, this.charIndex - 1);
+      this.typedText.set(currentRole.substring(0, this.charIndex - 1));
       this.charIndex--;
       this.typeTimer = setTimeout(() => this.startTyping(), typingSpeed);
     } else if (this.isDeleting && this.charIndex === 0) {

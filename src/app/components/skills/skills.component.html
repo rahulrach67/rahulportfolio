@@ -10,35 +10,38 @@
 
     <!-- Category Filter -->
     <div class="filter-tabs">
-      <button
-        *ngFor="let cat of categories"
-        [class.active]="activeCategory === cat"
-        (click)="setCategory(cat)">
-        {{ cat }}
-      </button>
+      @for (cat of categories; track cat) {
+        <button
+          [class.active]="activeCategory === cat"
+          (click)="setCategory(cat)">
+          {{ cat }}
+        </button>
+      }
     </div>
 
     <!-- Skills Grid -->
     <div class="skills-grid">
-      <div class="skill-item" *ngFor="let skill of filteredSkills">
-        <div class="skill-header">
-          <span class="skill-name">{{ skill.name }}</span>
-          <span class="skill-level">{{ skill.level }}%</span>
+      @for (skill of filteredSkills; track skill.name) {
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-level">{{ skill.level }}%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill" [style.width]="skill.level + '%'"></div>
+          </div>
+          <span class="skill-category">{{ skill.category }}</span>
         </div>
-        <div class="skill-bar">
-          <div class="skill-fill" [style.width]="skill.level + '%'"></div>
-        </div>
-        <span class="skill-category">{{ skill.category }}</span>
-      </div>
+      }
     </div>
 
     <!-- Tools section -->
     <div class="tools-section">
       <p class="tools-label">// Also familiar with</p>
       <div class="tools-list">
-        <span *ngFor="let tool of ['Figma', 'Postman', 'Linux', 'GitHub Actions',  'Vercel', 'Netlify']">
-          {{ tool }}
-        </span>
+        @for (tool of ['Figma', 'Postman', 'Linux', 'GitHub Actions', 'Vercel', 'Netlify']; track tool) {
+          <span>{{ tool }}</span>
+        }
       </div>
     </div>
   </div>

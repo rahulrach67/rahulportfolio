@@ -1,11 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-about',
+  standalone: true,
+  imports: [],
   templateUrl: './about.component.html',
-  styleUrls: ['./about.component.scss']
+  styleUrls: ['./about.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class AboutComponent implements OnInit {
+export class AboutComponent {
 
   stats = [
     { value: '3+', label: 'Years Experience' },
@@ -13,7 +16,4 @@ export class AboutComponent implements OnInit {
     { value: '15+', label: 'Happy Clients' },
     { value: '∞', label: 'Lines of Code' }
   ];
-
-  constructor() { }
-  ngOnInit(): void { }
 }
