@@ -62,9 +62,29 @@
     cursor: pointer;
     letter-spacing: 0.02em;
     transition: color 0.2s;
+    position: relative;
+    padding-bottom: 4px;
 
-    &:hover {
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    &:hover,
+    &.active {
       color: var(--accent);
+
+      &::after {
+        transform: scaleX(1);
+      }
     }
   }
 

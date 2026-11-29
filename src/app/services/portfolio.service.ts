@@ -3,7 +3,10 @@ import { Injectable } from '@angular/core';
 export interface Project {
   id: number;
   title: string;
+  role: string;
+  year: string;
   description: string;
+  highlights: string[];
   tags: string[];
   liveUrl: string;
   githubUrl: string;
@@ -26,8 +29,15 @@ export class PortfolioService {
       {
         id: 1,
         title: 'Comptes',
-        description: 'a cloud-based accounting software specifically designed for non-profit organizations, NGOs, religious institutions (like churches), trusts, and societies.',
-        tags: ['Angular', 'Node.js', 'Postgresql', 'MongoDB','Expressjs'],
+        role: 'Full Stack Developer',
+        year: '2024',
+        description: 'A cloud-based accounting software specifically designed for non-profit organizations, NGOs, religious institutions, trusts, and societies.',
+        highlights: [
+          'Built intuitive double-entry accounting workflows accessible to non-accountants.',
+          'Implemented multi-tenant role-based access control and financial reporting.',
+          'Architected REST APIs with Node.js, Express.js, and PostgreSQL.'
+        ],
+        tags: ['Angular', 'Node.js', 'PostgreSQL', 'MongoDB', 'Express.js'],
         liveUrl: '#',
         githubUrl: '#',
         featured: true
@@ -35,8 +45,15 @@ export class PortfolioService {
       {
         id: 2,
         title: 'Eden Parish Management Software',
-        description: 'EDEN is a cloud based parish family and member management software with which any Christian parish can manage the entire members of that parish.',
-        tags: ['Angular', 'Node.js', 'Postgresql','Express js'],
+        role: 'Full Stack Developer',
+        year: '2023',
+        description: 'EDEN is a cloud-based parish family and member management platform enabling parishes to manage families, records, and community operations.',
+        highlights: [
+          'Developed responsive Angular modules for family directory, sacrament records, and contributions.',
+          'Designed optimized PostgreSQL queries for fast search and reporting across thousands of records.',
+          'Maintained production reliability with proactive bug fixing and performance tuning.'
+        ],
+        tags: ['Angular', 'Node.js', 'PostgreSQL', 'Express.js'],
         liveUrl: '#',
         githubUrl: '#',
         featured: true
@@ -44,11 +61,34 @@ export class PortfolioService {
       {
         id: 3,
         title: 'Eden Parish Management App',
-       description: 'EDEN is a cloud based parish family and member management software with which any Christian parish can manage the entire members of that parish.',
-        tags: ['Angular', 'Node.js', 'Postgresql','Express js'],
+        role: 'Frontend & API Integration',
+        year: '2024',
+        description: 'Companion web & mobile-ready experience for the EDEN ecosystem, empowering parish administrators and members on the go.',
+        highlights: [
+          'Integrated secure JWT authentication and real-time notification workflows.',
+          'Streamlined member onboarding and event management views.',
+          'Collaborated closely with QA and product teams for smooth releases.'
+        ],
+        tags: ['Angular', 'Node.js', 'PostgreSQL', 'Express.js', 'JWT'],
         liveUrl: '#',
         githubUrl: '#',
         featured: true
+      },
+      {
+        id: 4,
+        title: 'Developer Portfolio (Angular 22)',
+        role: 'Creator',
+        year: '2026',
+        description: 'Modern standalone Angular 22 portfolio featuring Signals, Zoneless-ready architecture, interactive terminal card, and custom neon-dark design.',
+        highlights: [
+          'Upgraded from Angular 9 NgModules to Angular 22 Standalone Components & Signals.',
+          'Implemented interactive timeline, project quick-view modal, and scroll-progress UX.',
+          'Configured CI-ready static deployment on Render.'
+        ],
+        tags: ['Angular 22', 'TypeScript 6', 'SCSS', 'Signals'],
+        liveUrl: '#',
+        githubUrl: 'https://github.com/rahulrach67/rahulportfolio',
+        featured: false
       }
     ];
   }
@@ -58,15 +98,14 @@ export class PortfolioService {
       // Frontend
       { name: 'Angular', level: 92, category: 'Frontend' },
       { name: 'TypeScript', level: 90, category: 'Frontend' },
-      { name: 'SCSS/CSS', level: 88, category: 'Frontend' },
+      { name: 'SCSS / CSS3', level: 88, category: 'Frontend' },
       // Backend
       { name: 'Node.js', level: 87, category: 'Backend' },
       { name: 'REST APIs', level: 92, category: 'Backend' },
       { name: 'Express.js', level: 92, category: 'Backend' },
-
       // Database & DevOps
+      { name: 'PostgreSQL', level: 85, category: 'Database' },
       { name: 'MongoDB', level: 83, category: 'Database' },
-      { name: 'PostgreSQL', level: 78, category: 'Database' },
       { name: 'Git / GitHub', level: 93, category: 'DevOps' }
     ];
   }

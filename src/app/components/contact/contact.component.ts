@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -12,9 +12,10 @@ import { CommonModule } from '@angular/common';
 })
 export class ContactComponent {
   contactForm: FormGroup;
-  submitted = false;
-  sending = false;
-  success = false;
+  submitted = signal(false);
+  sending = signal(false);
+  success = signal(false);
+  emailCopied = signal(false);
 
   constructor(private fb: FormBuilder) {
     this.contactForm = this.fb.group({
@@ -27,18 +28,24 @@ export class ContactComponent {
 
   get f() { return this.contactForm.controls; }
 
+  copyEmail(): void {
+    navigator.clipboard?.writeText('rahulrach67@gmail.com').then(() => {
+      this.emailCopied.set(true);
+      setTimeout(() => this.emailCopied.set(false), 2000);
+    });
+  }
+
   onSubmit() {
-    this.submitted = true;
+    this.submitted.set(true);
     if (this.contactForm.invalid) return;
 
-    this.sending = true;
-    // Simulate form submission
+    this.sending.set(true);
     setTimeout(() => {
-      this.sending = false;
-      this.success = true;
+      this.sending.set(false);
+      this.success.set(true);
       this.contactForm.reset();
-      this.submitted = false;
-      setTimeout(() => this.success = false, 5000);
+      this.submitted.set(false);
+      setTimeout(() => this.success.set(false), 5000);
     }, 1500);
   }
 }

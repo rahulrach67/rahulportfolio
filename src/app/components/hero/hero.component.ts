@@ -11,11 +11,27 @@ import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, signal } from '@
 export class HeroComponent implements OnInit, OnDestroy {
   typedText = signal('');
   cursorVisible = signal(true);
+  activeCodeTab = signal<'code' | 'terminal'>('code');
+  codeCopied = signal(false);
+
+  marqueeItems = [
+    'Angular 22',
+    'TypeScript',
+    'Node.js',
+    'Express.js',
+    'PostgreSQL',
+    'MongoDB',
+    'REST APIs',
+    'Apache Kafka',
+    'RxJS',
+    'HTML5 / SCSS',
+    'Git & GitHub'
+  ];
 
   private roles = [
     'Full Stack Developer',
     'Angular Specialist',
-    'UI/UX Enthusiast',
+    'Node.js & API Architect',
     'Problem Solver'
   ];
   private roleIndex = 0;
@@ -34,6 +50,25 @@ export class HeroComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     if (this.typeTimer) clearTimeout(this.typeTimer);
     if (this.cursorTimer) clearInterval(this.cursorTimer);
+  }
+
+  setCodeTab(tab: 'code' | 'terminal'): void {
+    this.activeCodeTab.set(tab);
+  }
+
+  copyDeveloperSnippet(): void {
+    const snippet = `const rahul = {
+  name: 'Rahul O',
+  role: 'Full Stack Developer',
+  location: 'Kozhikode, India',
+  experience: '3+ years',
+  skills: ['Angular', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'MongoDB', 'Kafka'],
+  status: 'Open to work'
+};`;
+    navigator.clipboard?.writeText(snippet).then(() => {
+      this.codeCopied.set(true);
+      setTimeout(() => this.codeCopied.set(false), 2000);
+    });
   }
 
   private startTyping() {

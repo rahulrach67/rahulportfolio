@@ -1,0 +1,74 @@
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">02. Journey</p>
+      <h2 class="section-title">Experience &amp; Education</h2>
+      <p class="section-subtitle">
+        My professional path from system engineering to building scalable full-stack web applications.
+      </p>
+
+      <div class="timeline-tabs" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          [class.active]="activeTab() === 'experience'"
+          (click)="setTab('experience')">
+          <span class="tab-dot"></span>
+          Work Experience
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [class.active]="activeTab() === 'education'"
+          (click)="setTab('education')">
+          <span class="tab-dot"></span>
+          Education
+        </button>
+      </div>
+    </div>
+
+    <div class="timeline">
+      @for (item of (activeTab() === 'experience' ? experiences : education); track item.id) {
+        <div class="timeline-item" [class.is-current]="item.current">
+          <div class="timeline-marker">
+            <span class="marker-dot"></span>
+            <span class="marker-line"></span>
+          </div>
+
+          <div class="timeline-card">
+            <div class="card-top">
+              <div>
+                <h3 class="role-title">{{ item.role }}</h3>
+                <p class="org-name">{{ item.organization }}</p>
+              </div>
+              <div class="period-wrap">
+                @if (item.current) {
+                  <span class="current-badge">
+                    <span class="pulse-dot"></span>
+                    Current
+                  </span>
+                }
+                <span class="period-badge">{{ item.period }}</span>
+                @if (item.location) {
+                  <span class="meta-badge">{{ item.location }}</span>
+                }
+              </div>
+            </div>
+
+            <ul class="highlights-list">
+              @for (point of item.highlights; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+
+            <div class="card-tags">
+              @for (tag of item.tags; track tag) {
+                <span>{{ tag }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

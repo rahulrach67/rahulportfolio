@@ -1,7 +1,7 @@
 <section class="contact" id="contact">
   <div class="container">
     <div class="contact-left">
-      <p class="section-label">04. Contact</p>
+      <p class="section-label">05. Contact</p>
       <h2 class="section-title">Get In Touch</h2>
       <p class="section-subtitle">
         Have a project in mind, want to collaborate, or just say hello?
@@ -15,7 +15,20 @@
           </div>
           <div>
             <span class="info-label">Email</span>
-            <a href="mailto:rahulrach67@gmail.com" class="info-value">rahulrach67&#64;gmail.com</a>
+            <div class="email-row">
+              <a href="mailto:rahulrach67@gmail.com" class="info-value">rahulrach67&#64;gmail.com</a>
+              <button
+                type="button"
+                class="copy-email-btn"
+                (click)="copyEmail()"
+                [title]="emailCopied() ? 'Copied!' : 'Copy email'">
+                @if (emailCopied()) {
+                  <span>Copied ✓</span>
+                } @else {
+                  <span>Copy</span>
+                }
+              </button>
+            </div>
           </div>
         </div>
 
@@ -25,7 +38,7 @@
           </div>
           <div>
             <span class="info-label">Location</span>
-            <span class="info-value">India 🇮🇳</span>
+            <span class="info-value">Kozhikode, Kerala, India 🇮🇳</span>
           </div>
         </div>
 
@@ -48,7 +61,7 @@
           <span class="form-endpoint">/api/contact/send</span>
         </div>
 
-        @if (success) {
+        @if (success()) {
           <div class="success-banner">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
             Message sent! I'll get back to you soon.
@@ -61,8 +74,8 @@
               <label for="name">Name *</label>
               <input id="name" type="text" formControlName="name"
                      placeholder="John Doe"
-                     [class.error]="submitted && f['name'].errors">
-              @if (submitted && f['name'].errors?.['required']) {
+                     [class.error]="submitted() && f['name'].errors">
+              @if (submitted() && f['name'].errors?.['required']) {
                 <span class="error-msg">Name is required</span>
               }
             </div>
@@ -71,11 +84,11 @@
               <label for="email">Email *</label>
               <input id="email" type="email" formControlName="email"
                      placeholder="john@example.com"
-                     [class.error]="submitted && f['email'].errors">
-              @if (submitted && f['email'].errors?.['required']) {
+                     [class.error]="submitted() && f['email'].errors">
+              @if (submitted() && f['email'].errors?.['required']) {
                 <span class="error-msg">Email is required</span>
               }
-              @if (submitted && f['email'].errors?.['email']) {
+              @if (submitted() && f['email'].errors?.['email']) {
                 <span class="error-msg">Invalid email</span>
               }
             </div>
@@ -85,8 +98,8 @@
             <label for="subject">Subject *</label>
             <input id="subject" type="text" formControlName="subject"
                    placeholder="Project Collaboration"
-                   [class.error]="submitted && f['subject'].errors">
-            @if (submitted && f['subject'].errors?.['required']) {
+                   [class.error]="submitted() && f['subject'].errors">
+            @if (submitted() && f['subject'].errors?.['required']) {
               <span class="error-msg">Subject is required</span>
             }
           </div>
@@ -95,14 +108,14 @@
             <label for="message">Message *</label>
             <textarea id="message" formControlName="message" rows="5"
                       placeholder="Hey Rahul, I'd like to discuss..."
-                      [class.error]="submitted && f['message'].errors"></textarea>
-            @if (submitted && f['message'].errors?.['required']) {
+                      [class.error]="submitted() && f['message'].errors"></textarea>
+            @if (submitted() && f['message'].errors?.['required']) {
               <span class="error-msg">Message is required</span>
             }
           </div>
 
-          <button type="submit" class="btn-primary submit-btn" [disabled]="sending">
-            @if (!sending) {
+          <button type="submit" class="btn-primary submit-btn" [disabled]="sending()">
+            @if (!sending()) {
               <span>Send Message</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             } @else {
